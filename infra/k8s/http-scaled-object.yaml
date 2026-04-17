@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: bold-dev-10e85fb68f-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-2-backstractelb-e51e32-coll-13facce5e1b14775a875deb84311604f/ # e.g. /infallible-naveen-... bold-dev-10e85fb68f/
+  scaleTargetRef:
+    name: bold-dev-10e85fb68f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: bold-dev-10e85fb68f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
